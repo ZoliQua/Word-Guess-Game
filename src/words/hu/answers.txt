@@ -173,8 +173,6 @@ dörög
 dúdol
 dühös
 egyház
-egymás
-együtt
 eladó
 elnök
 előző
@@ -300,7 +298,6 @@ hatás
 havas
 haver
 hazai
-hazug
 hegyes
 helyes
 hernyó
@@ -343,7 +340,6 @@ ideál
 igazi
 illat
 illem
-ingyen
 iroda
 ismer
 izgul
@@ -369,7 +365,6 @@ jármű
 járom
 játék
 jávor
-jókor
 jólét
 józan
 kabin
@@ -428,7 +423,6 @@ koala
 kobra
 kocka
 kocog
-kocsma
 komoly
 komor
 konyha
@@ -438,7 +432,6 @@ korai
 korog
 korom
 korsó
-korán
 kosár
 kotta
 kovács
@@ -561,7 +554,6 @@ mentő
 menza
 merev
 merész
-messze
 mesél
 minta
 mobil
@@ -618,7 +610,6 @@ nádas
 nászút
 nátha
 négyes
-néhány
 német
 népes
 nézet
@@ -654,7 +645,6 @@ penge
 perec
 perem
 peron
-persze
 pezsgő
 pihen
 pilla
@@ -730,7 +720,6 @@ selyem
 seprű
 sereg
 siker
-siket
 sikoly
 sirály
 sisak
@@ -820,7 +809,6 @@ sólyom
 sötét
 sövény
 súlyos
-süket
 tabló
 tacskó
 tagad
@@ -930,7 +918,6 @@ vitéz
 vizes
 vizsga
 vizsla
-vodka
 vonal
 vonat
 vonul
@@ -940,7 +927,6 @@ váltó
 város
 vászon
 vásár
-végre
 végső
 vékony
 véres
@@ -950,7 +936,6 @@ vézna
 vírus
 vödör
 vörös
-zabál
 zajos
 zamat
 zavar
@@ -1016,4 +1001,3 @@ zörej
 üvölt
 üzlet
 őrség
-őrült

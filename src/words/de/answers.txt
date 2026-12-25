@@ -2,7 +2,6 @@ abend
 achse
 acker
 adler
-ahnen
 ahorn
 alarm
 album
@@ -54,7 +53,6 @@ bogen
 bohne
 bonus
 borke
-borte
 boxer
 brand
 braun
@@ -68,11 +66,9 @@ brust
 brühe
 buche
 bucht
-bulle
 busch
 bügel
 chaos
-chips
 clown
 comic
 creme
@@ -80,14 +76,12 @@ dachs
 dampf
 datum
 decke
-degen
 deich
 delle
 depot
 dicht
 diele
 docht
-dolch
 dosis
 draht
 drama
@@ -130,13 +124,11 @@ fauna
 feder
 fegen
 feger
-fehde
 feier
 feige
 feile
 feind
 ferne
-fesch
 feuer
 fiber
 figur
@@ -174,9 +166,7 @@ geier
 geist
 genie
 genre
-gerte
 geste
-gicht
 gilde
 glanz
 glatt
@@ -192,7 +182,6 @@ gummi
 gunst
 gurke
 haben
-hader
 hafen
 hafer
 hagel
@@ -209,7 +198,6 @@ hecht
 hecke
 heide
 herde
-heute
 hilfe
 hirte
 hitze
@@ -265,7 +253,6 @@ klage
 klamm
 klang
 kleid
-kleie
 klein
 klima
 klotz
@@ -304,7 +291,6 @@ laden
 lager
 laken
 lampe
-lanze
 larve
 laser
 laube
@@ -325,7 +311,6 @@ licht
 liebe
 linde
 linie
-links
 linse
 lippe
 liste
@@ -336,7 +321,6 @@ locke
 lotse
 lotto
 lunge
-lunte
 luxus
 lyrik
 lösen
@@ -419,7 +403,6 @@ pasta
 pause
 pedal
 pegel
-pelle
 perle
 pfahl
 pfeil
@@ -453,13 +436,11 @@ punkt
 puppe
 quark
 quarz
-quell
 quote
 radar
 radio
 rampe
 ranke
-rappe
 rasch
 rasen
 rasse
@@ -535,7 +516,6 @@ sorte
 spalt
 spatz
 speck
-speer
 spiel
 spore
 sport
@@ -661,14 +641,12 @@ yacht
 zacke
 zange
 zebra
-zeche
 zecke
 zeder
 zeile
 zelle
 zenit
 ziege
-zinke
 zitat
 zucht
 zunge

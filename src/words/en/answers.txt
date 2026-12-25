@@ -170,7 +170,6 @@ drift
 drill
 drink
 drive
-drown
 dummy
 dusty
 eager
@@ -231,7 +230,6 @@ found
 frame
 frank
 fraud
-freak
 fresh
 front
 frown
@@ -320,7 +318,6 @@ lodge
 logic
 loose
 lorry
-lover
 loyal
 lucky
 lunch
@@ -384,7 +381,6 @@ patch
 pause
 peace
 pedal
-pence
 penny
 petty
 phase
@@ -586,7 +582,6 @@ sword
 table
 taste
 teach
-teeth
 tempt
 tense
 tenth
@@ -674,11 +669,8 @@ width
 witch
 witty
 woman
-women
 world
 worry
-worse
-worst
 worth
 wound
 wrath

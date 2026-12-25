@@ -17,7 +17,6 @@ floss
 fresh
 fudge
 gauze
-glass
 gleam
 glove
 gnash
@@ -48,7 +47,5 @@ sweet
 taffy
 teeth
 tooth
-towel
-visit
 water
 white
