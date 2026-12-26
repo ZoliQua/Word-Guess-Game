@@ -11,6 +11,7 @@ import {
   KeyHelp,
   LANG_NAMES,
   readJSON,
+  RulesButton,
   SaveBadge,
   shouldIgnoreKey,
   StatPanel,
@@ -34,6 +35,7 @@ import { GuessGrid } from './components/GuessGrid';
 import { Keyboard } from './components/Keyboard';
 import { bestMarks } from './components/layouts';
 import { Setup } from './components/Setup';
+import { ToothFrame } from './components/ToothFrame';
 import { MESSAGES } from './i18n';
 import type { WordLang } from './logic/letters';
 import {
@@ -53,6 +55,7 @@ import {
 import { MAX_SCORE, wordScore } from './logic/scoring';
 import { isWordGuessSession, playFitsLists, SESSION_SCHEMA, toSession, type WordGuessSession } from './logic/session';
 import { loadWords, type WordLists } from './logic/words';
+import { useRulesSections } from './rules';
 import styles from './WordGuessGame.module.css';
 
 const GAME = 'wordguess' as const;
@@ -112,6 +115,7 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
   const [lang] = useLang();
   const num = useCallback((n: number) => formatNumber(n, lang), [lang]);
   const [dental] = useDental();
+  const rulesSections = useRulesSections();
 
   const restoredEnv = useRestoredSession<WordGuessSession>(GAME, SESSION_SCHEMA, isWordGuessSession);
   const [boot] = useState(() => {
@@ -261,6 +265,11 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
     setWelcomeBack(false);
     setPhase((p) => (p === 'live' ? 'paused' : p === 'paused' ? 'live' : p));
   }, [pending]);
+
+  // Opening the rules pauses a live run; closing them leaves it paused.
+  const onRulesOpen = useCallback((open: boolean) => {
+    if (open) setPhase((p) => (p === 'live' ? 'paused' : p));
+  }, []);
 
   const finishEarly = useCallback(() => {
     if (!play) return;
@@ -568,8 +577,10 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
 
       <div className={styles.layout}>
         <div className={styles.boardCol}>
-          <div className={`arc-game__board arc-board-tap ${styles.boardWrap}`} data-testid="wordguess-frame">
-            <GuessGrid round={play?.round ?? emptyRound} shakeTick={shake} />
+          <div className={`arc-game__board arc-board-tap ${styles.boardWrap}`} data-testid="wordguess-frame" data-dental={dental ? 'true' : 'false'}>
+            <ToothFrame>
+              <GuessGrid round={play?.round ?? emptyRound} shakeTick={shake} />
+            </ToothFrame>
             <p className={styles.notice} role="status" aria-live="polite" data-testid="wordguess-notice">
               {shownNotice}
             </p>
@@ -601,6 +612,7 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
               </button>
             </div>
             <div className={styles.tools}>
+              <RulesButton sections={rulesSections} gameId={GAME} onOpenChange={onRulesOpen} hotkey={false} />
               <FinishButton score={score} visible={inProgress} onFinish={finishEarly} onOpenChange={setFinishOpen} />
               <FullscreenButton immersive={immersive} />
             </div>

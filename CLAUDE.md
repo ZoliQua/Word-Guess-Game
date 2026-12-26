@@ -8,7 +8,8 @@
 * **Package manager**: npm. **Node**: >=20.
 * **Scripts**: `dev`, `build` (`tsc -b && vite build`), `typecheck`, `lint`, `test` (Vitest, jsdom), `check` (lint → typecheck → test → build, same as CI).
 * **Engine** (`src/logic/`, pure, no React): `letters.ts` (`WordLang`, `ALPHABET`, `toLetters` greedy longest-match units — Hungarian digraphs `cs dz dzs gy ly ny sz ty zs` are one letter —, `typeLetter`, `backspace`), `mark.ts` (`markGuess`: right place first, then left to right while unmatched copies remain).
-* **UI**: `WordGuessGame.tsx` (placeholder until the UI task). Never call the game by a commercial name.
+* **UI**: `WordGuessGame.tsx`, `rules.tsx` (Rules dialog + guess diagram), `demo/WordGuessDemo.tsx` (autopilot attract mode, `logic/solver.ts`), dental skin in `components/ToothFrame.tsx`. Never call the game by a commercial name.
+* **Word lists**: `src/words/` — English from SCOWL, German from the Trennmuster wortliste (MIT), Hungarian guesses from Magyar Ispell under **MPL-2.0** (not MIT; `src/words/hu/LICENSE`).
 * **Languages**: en / hu / de through the kit's `useMessages`; dental mode via `useDental()`. Never colour-only meaning.
 * **Communication**: respond to the user in **Hungarian** in chat, even though this file and the codebase are in English.
 
