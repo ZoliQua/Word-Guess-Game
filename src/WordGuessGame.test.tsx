@@ -2,8 +2,10 @@ import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { applyLang, loadSession } from './arcade';
 import { SESSION_SCHEMA } from './logic/session';
+import { wordsModule } from './test/words';
 import {
   answerOf,
+  buttonNamed,
   click,
   enter,
   freshPlay,
@@ -392,5 +394,37 @@ describe('Word Guess saves', () => {
     typeWord('ane');
     enter();
     expect(stats()).toMatch(/Score\s*284/); // 140 + 20 × 6 × 1.2
+  });
+});
+
+describe('Word Guess lists and saves', () => {
+  it('discards a save whose order points past the loaded lists, and starts clean', async () => {
+    const play = freshPlay('en');
+    saveRun({ ...play, solved: 1, score: 80, order: [...play.order, 99], round: { ...play.round, current: ['c'] } });
+    await renderGame();
+    expect(screen.queryByRole('dialog', { name: 'Welcome back' })).toBeNull();
+    expect(screen.getByRole('dialog', { name: 'Word Guess' })).toBeTruthy();
+    expect(localStorage.getItem('arcade.session.wordguess')).toBeNull();
+    click('Start');
+    expect(stats()).toMatch(/Score\s*0/);
+  });
+
+  it('keeps a save that fits the loaded lists', async () => {
+    const play = freshPlay('en');
+    saveRun({ ...play, solved: 1, score: 80 });
+    await renderGame();
+    expect(screen.getByRole('dialog', { name: 'Welcome back' })).toBeTruthy();
+  });
+
+  it('forgets a failed load once a later load succeeds', async () => {
+    const real = wordsModule.loadWords;
+    vi.spyOn(wordsModule, 'loadWords').mockImplementation((lang) => (lang === 'en' ? Promise.reject(new Error('offline')) : real(lang)));
+    await renderGame();
+    expect(screen.getByRole('dialog', { name: 'Word Guess' }).textContent).toContain('could not be loaded');
+    act(() => applyLang('hu'));
+    await act(async () => {});
+    const card = screen.getByRole('dialog', { name: 'Szókitaláló' });
+    expect(card.textContent).not.toContain('nem sikerült');
+    expect(buttonNamed('Indítás')).toBeTruthy();
   });
 });

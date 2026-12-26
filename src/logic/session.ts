@@ -1,6 +1,6 @@
 import { ALPHABET, WORD_LENGTH, type WordLang } from './letters';
 import { markGuess } from './mark';
-import { MAX_TRIES, type PlayState, type Round } from './play';
+import { MAX_TRIES, type PlayState, type Round, type Words } from './play';
 import { MAX_SCORE } from './scoring';
 
 /** Bump when the saved shape changes; older saves are then discarded. */
@@ -44,4 +44,14 @@ export function isWordGuessSession(v: unknown): v is WordGuessSession {
   if (!isRecord(v) || v.v !== 1) return false;
   if (typeof v.seconds !== 'number' || !Number.isFinite(v.seconds) || v.seconds < 0) return false;
   return isPlay(v.play);
+}
+
+/**
+ * Whether a restored play still matches the word lists now loaded (they change between versions): every index of
+ * its order must lie inside the pool of its mode, or `nextRound` would read past the list. The round in play
+ * carries its own answer, which `isRound` already checked to be five units.
+ */
+export function playFitsLists(play: PlayState, words: Pick<Words, 'answers' | 'dental'>): boolean {
+  const size = (play.dental ? words.dental : words.answers).length;
+  return play.order.every((i) => i < size);
 }

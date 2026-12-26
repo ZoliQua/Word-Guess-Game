@@ -51,7 +51,7 @@ import {
   type PlayState,
 } from './logic/play';
 import { MAX_SCORE, wordScore } from './logic/scoring';
-import { isWordGuessSession, SESSION_SCHEMA, toSession, type WordGuessSession } from './logic/session';
+import { isWordGuessSession, playFitsLists, SESSION_SCHEMA, toSession, type WordGuessSession } from './logic/session';
 import { loadWords, type WordLists } from './logic/words';
 import styles from './WordGuessGame.module.css';
 
@@ -144,7 +144,11 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
     let alive = true;
     for (const l of new Set<WordLang>(playLang ? [lang, playLang] : [lang])) {
       loadWords(l).then(
-        (w) => alive && setLists((prev) => (prev[l] ? prev : { ...prev, [l]: w })),
+        (w) => {
+          if (!alive) return;
+          setLists((prev) => (prev[l] ? prev : { ...prev, [l]: w }));
+          setLoadFailed(false);
+        },
         () => alive && setLoadFailed(true),
       );
     }
@@ -273,6 +277,15 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
     setPlay(null);
     setPhase('idle');
   }, [resetView]);
+
+  // A restored run is checked once against the lists of its language (they may have changed since it was saved).
+  const restoredChecked = useRef(false);
+  const restoredWords = restored ? lists[restored.play.lang] : undefined;
+  useEffect(() => {
+    if (!restored || !restoredWords || restoredChecked.current) return;
+    restoredChecked.current = true;
+    if (!playFitsLists(restored.play, restoredWords)) discardSave();
+  }, [restored, restoredWords, discardSave]);
 
   // The result / solved card waits a moment so the last guess is seen (finishing early shows it at once).
   const roundDone = play !== null && (over || status !== 'playing');

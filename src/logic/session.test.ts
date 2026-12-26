@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newPlay, submit } from './play';
-import { isWordGuessSession, toSession } from './session';
+import { isWordGuessSession, playFitsLists, toSession } from './session';
 
 const words = {
   answers: [['c', 'r', 'a', 'n', 'e'], ['s', 'l', 'a', 't', 'e']],
@@ -40,5 +40,23 @@ describe('word guess session', () => {
     const ok = JSON.parse(JSON.stringify(toSession(play, 0)));
     ok.play.round.current = ['cs'];
     expect(isWordGuessSession(ok)).toBe(false);
+  });
+});
+
+describe('a restored play against the loaded lists', () => {
+  it('fits lists it was made from', () => {
+    expect(playFitsLists(play, words)).toBe(true);
+  });
+
+  it('does not fit once the order points past a list that shrank', () => {
+    const grown = { ...play, order: [0, 1, 2, 3] };
+    expect(isWordGuessSession(JSON.parse(JSON.stringify(toSession(grown, 0))))).toBe(true);
+    expect(playFitsLists(grown, words)).toBe(false);
+  });
+
+  it('checks the dental pool of a dental run', () => {
+    const dental = { ...play, dental: true, order: [0, 1] };
+    expect(playFitsLists(dental, words)).toBe(false);
+    expect(playFitsLists({ ...dental, order: [0] }, words)).toBe(true);
   });
 });
