@@ -6,6 +6,26 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-27
+
+### Fixed
+- Offensive words: a per-language blocklist (`src/words/<lang>/blocked.txt`, this project's own, MIT) of slurs, obscenities and
+  sexual or violent words, including inflected forms (44 English, 24 Hungarian, 26 German words). `npm run words:build` removes
+  them from the accepted, answer and dental lists (`-- --blocklist` re-applies it to the lists in the repository); the lists were
+  regenerated and a test keeps every blocked word out of them.
+- The landing-page demo guessed from the whole accepted list; it now guesses only answers and dental words of the language, still
+  consistent with every mark so far.
+- German ß was shown as SS (`'ß'.toUpperCase()`), e.g. FLEISS: tiles, their labels, the key, the shown answer, the hard-mode
+  messages and the rules diagram now write the capital ẞ (one `upper` helper).
+- The language card's "Start new" dropped the streak without asking; it now asks first, as New game does.
+- The autosave stored a score of 0, so the portal's save card showed 0 points; it stores the current score.
+- The language card named languages by their own names ("Ez a szó English nyelvű…", "auf English"); the names are now in the UI
+  language (angol, Englisch, German …) and the Hungarian sentences need no case suffix.
+- A save whose current answer is no longer an accepted word (e.g. now blocked) is discarded instead of resumed.
+- Hungarian called dental mode both "Fogászati mód" and "Fogas mód"; it is "Fogas mód" everywhere, as in the arcade toggle.
+- The German and Hungarian stat labels were cut off with an ellipsis on 375 px phones (BESTWERT, VERSUCH); shorter labels
+  (de Pkt. / Beste / Serie / Tipp, hu Pont / Csúcs / Szó / Próba) fit.
+
 ## [1.0.0] - 2026-12-26
 
 First release.
