@@ -25,6 +25,11 @@ All notable changes to this project are documented here. The format follows
 - Hungarian called dental mode both "Fogászati mód" and "Fogas mód"; it is "Fogas mód" everywhere, as in the arcade toggle.
 - The German and Hungarian stat labels were cut off with an ellipsis on 375 px phones (BESTWERT, VERSUCH); shorter labels
   (de Pkt. / Beste / Serie / Tipp, hu Pont / Csúcs / Szó / Próba) fit.
+- Vendored kit (`src/arcade/`) updated: on phones (up to 640 px) a long stat label wraps to two lines and its column widens to
+  fit it, instead of being cut off with an ellipsis; the German “best” label is “Rekord” (“Bestwert” was cut off at 375 px).
+- Enter did not confirm “Start over?” when it was opened with the keyboard from the hard-mode checkbox (Space toggles it): the
+  focused checkbox kept Enter, and a checkbox does nothing with it. The switch is now locked while the card waits, like the
+  New game button, and a disabled checkbox passes Enter on to the card.
 
 ## [1.0.0] - 2026-12-26
 

@@ -76,12 +76,18 @@ function readHard(): boolean {
   return v?.hard === true;
 }
 
-/** Elements that answer Space / Enter themselves; the global hotkeys leave them alone. */
+/** A checkbox: a form field that takes no text. */
+function isCheckbox(target: EventTarget | null): boolean {
+  const el = target as HTMLElement | null;
+  return !!el && el.tagName === 'INPUT' && (el as HTMLInputElement).type === 'checkbox';
+}
+
+/** Elements that answer Space / Enter themselves; the global hotkeys leave them alone. A disabled control answers nothing. */
 function handlesActivationKeys(target: EventTarget | null): boolean {
   const el = target as HTMLElement | null;
   if (!el || typeof el.tagName !== 'string') return false;
-  if (el.tagName === 'INPUT') return (el as HTMLInputElement).type === 'checkbox';
-  return el.tagName === 'BUTTON' || el.tagName === 'SUMMARY' || (el.tagName === 'A' && el.hasAttribute('href'));
+  if (el.tagName === 'INPUT') return isCheckbox(el) && !(el as HTMLInputElement).disabled;
+  return (el.tagName === 'BUTTON' && !(el as HTMLButtonElement).disabled) || el.tagName === 'SUMMARY' || (el.tagName === 'A' && el.hasAttribute('href'));
 }
 
 /**
@@ -406,8 +412,9 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
       src.pressing = false;
       const a = api.current;
       // A checkbox is a form field but takes no text: the game keeps its keys (Space / Enter go through
-      // `keyStaysOnControl` below, so a checkbox the keyboard reached still toggles with Space).
-      const onCheckbox = handlesActivationKeys(e.target) && (e.target as HTMLElement).tagName === 'INPUT';
+      // `keyStaysOnControl` below, so a checkbox the keyboard reached still toggles with Space; a disabled one
+      // passes Enter on to the card).
+      const onCheckbox = isCheckbox(e.target);
       if (shouldIgnoreKey(e) && !(onCheckbox && !e.metaKey && !e.ctrlKey && !e.altKey)) return;
       if (a.pending) {
         if (e.key === 'Enter' && keyStaysOnControl(e.target, true, src.clickFocused)) return;
@@ -626,7 +633,7 @@ export function WordGuessGame(props: ArcadeGameProps = {}) {
 
           <section className="arc-panel">
             <h2 className="arc-panel__title">{t('panelSetup')}</h2>
-            <Setup hard={play && phase !== 'idle' ? play.hard : hard} onChange={changeHard} />
+            <Setup hard={play && phase !== 'idle' ? play.hard : hard} onChange={changeHard} disabled={pending !== null} />
             <p className={styles.note}>{t('noteScore', { max: num(MAX_SCORE) })}</p>
             {(play?.lang ?? lang) === 'hu' && <p className={styles.note}>{t('noteHu')}</p>}
             {dental && <p className={styles.note}>{t('noteDental')}</p>}
