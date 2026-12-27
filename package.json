@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "description": "Type-safe five-letter word guessing game in React + Vite + TypeScript — English, Hungarian and German, shared Zoltan’s Arcade stats. Part of Arcade-Game-Center.",
-  "license": "MIT",
+  "license": "(MIT AND MPL-2.0)",
   "author": "Zoltán Dul",
   "homepage": "https://github.com/ZoliQua/Word-Guess-Game#readme",
   "repository": {

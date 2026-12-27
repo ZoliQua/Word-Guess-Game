@@ -24,6 +24,8 @@ First release.
   letter per 150 ms and restarts after each round; no input, no stats, no saves, frozen while inactive.
 - Word lists: English guesses from SCOWL, Hungarian guesses from Magyar Ispell (MPL-2.0, not MIT: `src/words/hu/LICENSE`), German
   guesses from the Trennmuster wortliste (MIT); answers and dental lists written for this project.
+- The rules dialog credits the word lists (SCOWL notice, Magyar Ispell MPL-2.0 with a link to its source form, Trennmuster wortliste MIT
+  notice) in English, Hungarian and German; `package.json` declares `(MIT AND MPL-2.0)`.
 - `README.md`, `README.hu.md`, `README.de.md`, community files and CI.
 
 ### Fixed

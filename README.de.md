@@ -190,7 +190,7 @@ src/
   arcade/                 eingebundenes Zoltan's-Arcade-Kit — hier nicht bearbeiten
   logic/                  reine Spielregeln, ohne React
     letters.ts mark.ts    Buchstabeneinheiten je Sprache; Tipp markieren
-    words.ts              träge geladene Wortlisten je Sprache
+    words.ts              bei Bedarf geladene Wortlisten je Sprache
     play.ts scoring.ts    Runden, schwerer Modus, Serie; Wertung
     session.ts            Form des Spielstands, Prüfer und Listenprüfung
     solver.ts example.ts  Autopilot der Demo; Beispieltipps des Regeldiagramms
