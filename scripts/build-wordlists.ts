@@ -4,10 +4,14 @@
  * is executed. See `src/words/SOURCES.md` for URLs, licences and filters.
  *
  *   npm run words:build -- --en <scowl>/final --hu <hu_HU.dic> <hu_HU.aff> --de <wortliste>
+ *   npm run words:build -- --blocklist
  *
  * Any language may be omitted; only the given ones are rebuilt. Every list also
  * gets the language's hand-curated `answers.txt` and `dental.txt` (if present),
- * so an answer can never be rejected as a guess.
+ * so an answer can never be rejected as a guess. The words of `<lang>/blocked.txt`
+ * (slurs, obscenities, sexual and violent words) are removed from all three lists.
+ * `--blocklist` applies only that removal to the lists in the repository, for
+ * every language, without the downloads.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -93,22 +97,51 @@ export function wortlisteWords(path: string): string[] {
   return out;
 }
 
-function readList(path: string): string[] {
-  if (!existsSync(path)) return [];
-  return readFileSync(path, 'utf8')
+/** One word per line; blank lines and `#` comment lines are skipped. */
+function parseList(text: string): string[] {
+  return text
     .split('\n')
-    .map((l) => l.trim())
-    .filter(Boolean);
+    .map((l) => l.trim().normalize('NFC'))
+    .filter((l) => l !== '' && !l.startsWith('#'));
+}
+
+function readList(path: string): string[] {
+  return existsSync(path) ? parseList(readFileSync(path, 'utf8')) : [];
+}
+
+const LANGS: readonly WordLang[] = ['en', 'hu', 'de'];
+const dirOf = (lang: WordLang): string => join(ROOT, 'src', 'words', lang);
+
+/** Removes the blocked words from a list, keeping its order. */
+const withoutBlocked = (words: readonly string[], blocked: ReadonlySet<string>): string[] =>
+  words.filter((w) => !blocked.has(w.normalize('NFC')));
+
+/** Rewrites `answers.txt` and `dental.txt` without the blocked words (their curated order kept). */
+function filterCurated(lang: WordLang, blocked: ReadonlySet<string>): void {
+  for (const name of ['answers.txt', 'dental.txt']) {
+    const path = join(dirOf(lang), name);
+    if (!existsSync(path)) continue;
+    const words = readList(path);
+    const kept = withoutBlocked(words, blocked);
+    if (kept.length !== words.length) {
+      writeFileSync(path, kept.join('\n') + '\n', 'utf8');
+      console.log(`${lang}/${name}: removed ${words.length - kept.length} blocked word(s)`);
+    }
+  }
 }
 
 function writeAccepted(lang: WordLang, words: string[]): void {
-  const dir = join(ROOT, 'src', 'words', lang);
+  const dir = dirOf(lang);
+  const blocked = new Set(readList(join(dir, 'blocked.txt')));
+  filterCurated(lang, blocked);
   const all = [...words, ...readList(join(dir, 'answers.txt')), ...readList(join(dir, 'dental.txt'))].map((w) =>
     w.normalize('NFC'),
   );
-  const unique = [...new Set(all)].filter((w) => isFive(w, lang)).sort(byCodePoint);
+  const unique = withoutBlocked([...new Set(all)], blocked)
+    .filter((w) => isFive(w, lang))
+    .sort(byCodePoint);
   writeFileSync(join(dir, 'accepted.txt'), unique.join('\n') + '\n', 'utf8');
-  console.log(`${lang}: ${unique.length} accepted words`);
+  console.log(`${lang}: ${unique.length} accepted words (${blocked.size} blocked)`);
 }
 
 function main(argv: string[]): void {
@@ -124,8 +157,13 @@ function main(argv: string[]): void {
   const en = arg('--en', 1);
   const hu = arg('--hu', 2);
   const de = arg('--de', 1);
+  if (argv.includes('--blocklist')) {
+    // The accepted lists in the repository already hold the curated words: re-filter them as they are.
+    for (const lang of LANGS) writeAccepted(lang, readList(join(dirOf(lang), 'accepted.txt')));
+    return;
+  }
   if (!en && !hu && !de) {
-    throw new Error('usage: build-wordlists --en <scowl/final> --hu <hu_HU.dic> <hu_HU.aff> --de <wortliste>');
+    throw new Error('usage: build-wordlists --en <scowl/final> --hu <hu_HU.dic> <hu_HU.aff> --de <wortliste> | --blocklist');
   }
   if (en) writeAccepted('en', scowlWords(en[0]));
   if (hu) writeAccepted('hu', hunspellHuWords(hu[0], hu[1]));

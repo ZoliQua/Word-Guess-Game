@@ -139,7 +139,7 @@ A statisztikasáv mutatja a **Pont**, **Rekord**, **Szavak** (a sorozat), **Pró
 
 ## 📚 Szólisták és licencek
 
-Minden nyelvhez három lista tartozik: az összes **elfogadott tipp**, a **titkos szavak** és a **fogászati** titkos szavak (részletek: [`src/words/SOURCES.md`](./src/words/SOURCES.md)).
+Minden nyelvhez három lista tartozik: az összes **elfogadott tipp**, a **titkos szavak** és a **fogászati** titkos szavak (részletek: [`src/words/SOURCES.md`](./src/words/SOURCES.md)). Nyelvenként egy tiltólista (`blocked.txt`) tartja távol mindhárom listától a sértő, trágár, szexuális és erőszakos szavakat, a nyitóoldali bemutató pedig csak titkos és fogászati szavakat tippel.
 
 | Lista | Forrás | Licenc |
 | --- | --- | --- |

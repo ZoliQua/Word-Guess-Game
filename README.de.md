@@ -139,7 +139,7 @@ Die Statistikleiste zeigt **Punkte**, **Rekord**, **Wörter** (die Serie), **Ver
 
 ## 📚 Wortlisten & Lizenzen
 
-Jede Sprache hat drei Listen: alle **zulässigen Tipps**, die **geheimen Wörter** und die **Zahn-Geheimwörter** (Details in [`src/words/SOURCES.md`](./src/words/SOURCES.md)).
+Jede Sprache hat drei Listen: alle **zulässigen Tipps**, die **geheimen Wörter** und die **Zahn-Geheimwörter** (Details in [`src/words/SOURCES.md`](./src/words/SOURCES.md)). Eine Sperrliste je Sprache (`blocked.txt`) hält Beleidigungen, Obszönitäten sowie sexuelle und gewalttätige Wörter aus allen drei Listen heraus, und die Demo der Startseite rät nur geheime Wörter und Zahnwörter.
 
 | Liste | Quelle | Lizenz |
 | --- | --- | --- |

@@ -139,7 +139,7 @@ The stat strip shows **Score**, **Best**, **Words** (the streak), **Try** and **
 
 ## 📚 Word lists & licences
 
-Each language has three lists: every **accepted guess**, the **secret answers** and the **dental** secret words (details in [`src/words/SOURCES.md`](./src/words/SOURCES.md)).
+Each language has three lists: every **accepted guess**, the **secret answers** and the **dental** secret words (details in [`src/words/SOURCES.md`](./src/words/SOURCES.md)). A per-language blocklist (`blocked.txt`) keeps slurs, obscenities and sexual or violent words out of all three, and the landing-page demo guesses only answers and dental words.
 
 | List | Source | Licence |
 | --- | --- | --- |
