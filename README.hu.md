@@ -135,7 +135,7 @@ sorozat = min(3, 1 + 0,1 × (egymás utáni kitalált szavak − 1))
 
 Az eltévesztett szó nem ér pontot, és véget vet a menetnek; az idő előtti befejezés megtartja az addigi pontokat. A Szókitaláló arcade-szintű pontplafonja menetenként **5 000**. A **Befejezés** oldalon belüli megerősítés után zárja le a menetet (kimenet: `finished`).
 
-A statisztikasáv mutatja a **Pont**, **Rekord**, **Szavak** (a sorozat), **Próba** és **Idő** értékeket. Minden befejezett menetet a készlet rögzít az `arcade.stats.wordguess` kulcs alatt.
+A statisztikasáv mutatja a **Pont**, **Csúcs**, **Széria** (a sorozat), **Próba** és **Idő** értékeket. Minden befejezett menetet a készlet rögzít az `arcade.stats.wordguess` kulcs alatt.
 
 ## 📚 Szólisták és licencek
 

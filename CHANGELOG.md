@@ -6,7 +6,7 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
-## [1.0.1] - 2026-12-27
+## [1.0.1] - 2026-12-28
 
 ### Fixed
 - Offensive words: a per-language blocklist (`src/words/<lang>/blocked.txt`, this project's own, MIT) of slurs, obscenities and
@@ -24,7 +24,9 @@ All notable changes to this project are documented here. The format follows
 - A save whose current answer is no longer an accepted word (e.g. now blocked) is discarded instead of resumed.
 - Hungarian called dental mode both "Fogászati mód" and "Fogas mód"; it is "Fogas mód" everywhere, as in the arcade toggle.
 - The German and Hungarian stat labels were cut off with an ellipsis on 375 px phones (BESTWERT, VERSUCH); shorter labels
-  (de Pkt. / Beste / Serie / Tipp, hu Pont / Csúcs / Szó / Próba) fit.
+  (de Punkte / Beste / Serie / Tipp, hu Pont / Csúcs / Széria / Próba) fit at 375 and 320 px. German says “Punkte” as the other
+  games do (not the abbreviation “Pkt.”), and the Hungarian streak is “Széria” (“Szó” did not say it was a streak).
+- The READMEs listed old stat names (Wörter/Versuch, Szavak, Rekord); they now match the labels in the game.
 - Vendored kit (`src/arcade/`) updated: on phones (up to 640 px) a long stat label wraps to two lines and its column widens to
   fit it, instead of being cut off with an ellipsis; the German “best” label is “Rekord” (“Bestwert” was cut off at 375 px).
 - Enter did not confirm “Start over?” when it was opened with the keyboard from the hard-mode checkbox (Space toggles it): the

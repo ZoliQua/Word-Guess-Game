@@ -135,7 +135,7 @@ Serie = min(3, 1 + 0,1 × (Wörter in Folge gelöst − 1))
 
 Ein verfehltes Wort bringt nichts und beendet den Durchgang; vorzeitiges Beenden behält die bisherigen Punkte. Das arcade-weite Punktelimit für Worträtsel beträgt **5 000** pro Durchgang. **Beenden** schließt den Durchgang nach einer Bestätigung auf der Seite ab (Ergebnis `finished`).
 
-Die Statistikleiste zeigt **Punkte**, **Rekord**, **Wörter** (die Serie), **Versuch** und **Zeit**. Jeder beendete Durchgang wird vom Kit unter `arcade.stats.wordguess` erfasst.
+Die Statistikleiste zeigt **Punkte**, **Beste**, **Serie**, **Tipp** (der Versuch) und **Zeit**. Jeder beendete Durchgang wird vom Kit unter `arcade.stats.wordguess` erfasst.
 
 ## 📚 Wortlisten & Lizenzen
 
