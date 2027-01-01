@@ -57,6 +57,9 @@ Jedes Spiel ist ein eigenständiges Repo, das sich auch ins Portal einklinkt. Si
 | 🌓 Reversi | [Reversi-Game](https://github.com/ZoliQua/Reversi-Game) | Strategie |
 | 🀫 Mahjong-Solitär | [Mahjong-Solitaire-Game](https://github.com/ZoliQua/Mahjong-Solitaire-Game) | Puzzle |
 | 🔤 **Worträtsel** (dieses Repo) | [Word-Guess-Game](https://github.com/ZoliQua/Word-Guess-Game) | Wortspiel |
+| ⭕ Mühle | [Mill-Game](https://github.com/ZoliQua/Mill-Game) | Strategie |
+| 🎲 Würfelpoker | [Dice-Poker-Game](https://github.com/ZoliQua/Dice-Poker-Game) | Würfel |
+| 🚀 Raketenabwehr | [Missile-Defense-Game](https://github.com/ZoliQua/Missile-Defense-Game) | Shooter |
 
 ## ✨ Funktionen
 

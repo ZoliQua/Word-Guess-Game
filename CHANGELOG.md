@@ -6,6 +6,13 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.2] - 2027-01-01
+
+### Changed
+- Vendored kit (`src/arcade/`) updated: the registry knows the three new arcade games, Mill, Dice poker and Missile defence,
+  with their accent colours and the new Dice tag.
+- README (English, German, Hungarian): the Zoltan's Arcade family table lists all twenty-four games.
+
 ## [1.0.1] - 2026-12-28
 
 ### Fixed
